@@ -10,368 +10,472 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+  /* ============================================================
+       JALAY DARK THEME — SIGNUP PAGE (ALL CLASS NAMES PRESERVED)
+       Deep ocean navy, gold & teal accents — complete dark immersion
+    ============================================================ */
+    :root {
+      --navy:      #1B2A4A;
+      --oxford:    #0E1F3D;
+      --eton:      #2E6B72;
+      --sage:      #4A7C6F;
+      --ivory:     #F7F4EE;
+      --cream:     #EDE9E0;
+      --slate:     #4B5B6E;
+      --muted:     #8C97A4;
+      --gold:      #C9A84C;
+      --rose:      #A85858;
+      --white:     #FFFFFF;
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
+      --radius:    14px;
+      --radius-sm: 8px;
+      
+      /* Dark theme overrides */
+      --bg-dark:     #0A0F1C;
+      --bg-card:     #111827;
+      --bg-surface:  #1A2436;
+      --border-dark: #2A3548;
+      --text-primary: #EDF2F7;
+      --text-secondary: #9CA3AF;
+    }
 
-  :root {
-    --navy:      #1B2A4A;
-    --oxford:    #0E1F3D;
-    --eton:      #2E6B72;
-    --sage:      #4A7C6F;
-    --ivory:     #F7F4EE;
-    --cream:     #EDE9E0;
-    --slate:     #4B5B6E;
-    --muted:     #8C97A4;
-    --gold:      #C9A84C;
-    --rose:      #A85858;
-    --white:     #FFFFFF;
-    --shadow-sm: 0 2px 12px rgba(27,42,74,0.08);
-    --shadow-md: 0 8px 32px rgba(27,42,74,0.12);
-    --radius:    14px;
-    --radius-sm: 8px;
-  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  * { box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--ivory);
-    color: var(--navy);
-  }
+    /* ── ONLY CHANGE: content-wrapper centers the form ── */
+    .content-wrapper {
+      padding: 2rem 2rem 1rem !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: pageFadeIn 0.7s ease both;
+      min-height: 100vh;
+    }
 
-  /* ── ONLY CHANGE: content-wrapper centers the form ── */
-  .content-wrapper {
-    padding: 2rem 2rem 1rem !important;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    animation: pageFadeIn 0.7s ease both;
-  }
+    /* make title block full-width so it doesn't shrink */
+    .page-header-block {
+      width: 100%;
+      max-width: 780px;
+    }
 
-  /* make title block full-width so it doesn't shrink */
-  .page-header-block {
-    width: 100%;
-    max-width: 780px;
-  }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-  @keyframes pageFadeIn {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+    @keyframes cardSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-  @keyframes cardSlideUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+    /* ===========================
+       PAGE TITLE
+    =========================== */
+    .welcome-badge {
+      display: inline-block;
+      background: var(--oxford);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 0.5rem;
+      border: 1px solid rgba(201,168,76,0.3);
+    }
 
-  /* ===========================
-     PAGE TITLE
-  =========================== */
-  .welcome-badge {
-    display: inline-block;
-    background: var(--oxford);
-    color: var(--gold);
-    font-family: 'Playfair Display', serif;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 4px 12px;
-    border-radius: 50px;
-    margin-bottom: 0.5rem;
-  }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
 
-  .page-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--oxford);
-    margin-bottom: 0.25rem;
-  }
+    .page-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
 
-  .page-subtitle {
-    color: var(--muted);
-    font-size: 0.9rem;
-    margin-bottom: 2rem;
-  }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin: 1.6rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
 
-  .section-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 1.6rem 0 1rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-  }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-dark);
+    }
 
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--cream);
-  }
+    /* ===========================
+       FORM CARD  — centered, fixed width (DARK THEME)
+    =========================== */
+    .form-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      animation: cardSlideUp 0.6s 0.1s ease both;
+      width: 100%;
+      max-width: 780px;
+      border: 1px solid var(--border-dark);
+    }
 
-  /* ===========================
-     FORM CARD  — centered, fixed width
-  =========================== */
-  .form-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
-    overflow: hidden;
-    animation: cardSlideUp 0.6s 0.1s ease both;
-    width: 100%;
-    max-width: 780px;        /* ← controls how wide the card is */
-  }
+    .form-card-header {
+      background: var(--oxford);
+      padding: 1.6rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .form-card-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--eton), var(--gold));
+    }
 
-  .form-card-header {
-    background: var(--oxford);
-    padding: 1.6rem 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
+    .form-card-header-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.15);
+      border: 1.5px solid rgba(201,168,76,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
 
-  .form-card-header-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(201,168,76,0.15);
-    border: 1.5px solid rgba(201,168,76,0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-  }
+    .form-card-header-text h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin: 0 0 2px;
+    }
 
-  .form-card-header-text h5 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    color: var(--white);
-    margin: 0 0 2px;
-  }
+    .form-card-header-text p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      margin: 0;
+    }
 
-  .form-card-header-text p {
-    font-size: 0.78rem;
-    color: rgba(255,255,255,0.45);
-    margin: 0;
-  }
+    .form-card-body {
+      padding: 2rem 2.2rem;
+    }
 
-  .form-card-body {
-    padding: 2rem 2.2rem;
-  }
+    /* ===========================
+       FORM FIELDS (DARK)
+    =========================== */
+    .form-group-custom {
+      margin-bottom: 1.3rem;
+    }
 
-  /* ===========================
-     FORM FIELDS
-  =========================== */
-  .form-group-custom {
-    margin-bottom: 1.3rem;
-  }
+    .form-label-custom {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
 
-  .form-label-custom {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--slate);
-    margin-bottom: 6px;
-  }
+    .form-control-custom {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
 
-  .form-control-custom {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1.5px solid var(--cream);
-    border-radius: var(--radius-sm);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    color: var(--navy);
-    background: var(--ivory);
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-  }
+    .form-control-custom:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+      background: var(--bg-card);
+    }
 
-  .form-control-custom:focus {
-    border-color: var(--eton);
-    box-shadow: 0 0 0 3px rgba(46,107,114,0.1);
-    background: var(--white);
-  }
+    .form-control-custom::placeholder { 
+      color: var(--t4); 
+      opacity: 0.6;
+    }
 
-  .form-control-custom::placeholder { color: var(--muted); }
+    select.form-control-custom {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
 
-  select.form-control-custom {
-    cursor: pointer;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238C97A4' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    padding-right: 36px;
-  }
+    select.form-control-custom option {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
 
-  input[type="file"].form-control-custom {
-    padding: 8px 14px;
-    cursor: pointer;
-  }
+    input[type="file"].form-control-custom {
+      padding: 8px 14px;
+      cursor: pointer;
+    }
 
-  input[type="file"].form-control-custom::-webkit-file-upload-button {
-    background: var(--oxford);
-    color: var(--gold);
-    border: none;
-    padding: 5px 14px;
-    border-radius: 6px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    margin-right: 10px;
-    transition: background 0.2s;
-  }
+    input[type="file"].form-control-custom::-webkit-file-upload-button {
+      background: var(--gold);
+      color: var(--oxford);
+      border: none;
+      padding: 5px 14px;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 10px;
+      transition: background 0.2s;
+    }
+    input[type="file"].form-control-custom::-webkit-file-upload-button:hover {
+      background: var(--gold-light);
+    }
 
-  /* ===========================
-     GENDER RADIO GROUP
-  =========================== */
-  .radio-group {
-    display: flex;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-  }
+    /* ===========================
+       GENDER RADIO GROUP
+    =========================== */
+    .radio-group {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
 
-  .radio-option {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 16px;
-    border: 1.5px solid var(--cream);
-    border-radius: 50px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    background: var(--ivory);
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--slate);
-  }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border: 1.5px solid var(--border-dark);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--bg-surface);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
 
-  .radio-option input[type="radio"] {
-    accent-color: var(--eton);
-    width: 15px;
-    height: 15px;
-    cursor: pointer;
-    margin: 0;
-  }
+    .radio-option input[type="radio"] {
+      accent-color: var(--gold);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      margin: 0;
+    }
 
-  .radio-option:has(input:checked) {
-    border-color: var(--eton);
-    background: rgba(46,107,114,0.08);
-    color: var(--eton);
-  }
+    .radio-option:has(input:checked) {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.1);
+      color: var(--gold);
+    }
 
-  /* ===========================
-     FORM SECTION DIVIDER
-  =========================== */
-  .form-section {
-    margin-bottom: 0.5rem;
-  }
+    /* ===========================
+       FORM SECTION DIVIDER
+    =========================== */
+    .form-section {
+      margin-bottom: 0.5rem;
+    }
 
-  .form-section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 0.95rem;
-    color: var(--oxford);
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--cream);
-  }
+    .form-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-dark);
+    }
 
-  /* ===========================
-     SUBMIT BUTTON
-  =========================== */
-  .form-footer {
-    padding: 1.3rem 2.2rem;
-    background: var(--ivory);
-    border-top: 1px solid var(--cream);
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    align-items: center;
-  }
+    /* ===========================
+       SUBMIT BUTTON
+    =========================== */
+    .form-footer {
+      padding: 1.3rem 2.2rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      align-items: center;
+    }
 
-  .btn-cancel {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 22px;
-    border-radius: var(--radius-sm);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1.5px solid var(--slate);
-    color: var(--slate);
-    background: transparent;
-    cursor: pointer;
-    transition: all 0.22s ease;
-  }
+    .btn-cancel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--border-dark);
+      color: var(--text-secondary);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
 
-  .btn-cancel:hover {
-    background: var(--slate);
-    color: var(--white);
-  }
+    .btn-cancel:hover {
+      background: var(--oxford);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
 
-  .btn-submit {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 28px;
-    border-radius: var(--radius-sm);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 700;
-    border: none;
-    background: var(--oxford);
-    color: var(--gold);
-    cursor: pointer;
-    transition: all 0.22s ease;
-    letter-spacing: 0.3px;
-  }
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 28px;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      background: var(--gold);
+      color: var(--oxford);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      letter-spacing: 0.3px;
+    }
 
-  .btn-submit:hover {
-    background: var(--eton);
-    color: var(--white);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-  }
+    .btn-submit:hover {
+      background: #e2bc6a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.3);
+    }
 
-  /* ===========================
-     AVATAR PREVIEW
-  =========================== */
-  .avatar-preview-wrap {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
+    /* ===========================
+       AVATAR PREVIEW
+    =========================== */
+    .avatar-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
 
-  .avatar-preview {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--gold);
-    display: none;
-  }
+    .avatar-preview {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      display: none;
+    }
 
-  .avatar-placeholder {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--oxford);
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    flex-shrink: 0;
-  }
+    .avatar-placeholder {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--oxford);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,0.3);
+    }
 
+    /* Alert message (dynamic) */
+    .cv-alert {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      animation: cardSlideUp 0.4s ease both;
+      width: 100%;
+      max-width: 780px;
+    }
+    .cv-alert-success {
+      background: rgba(46,107,114,0.15);
+      border: 1px solid rgba(46,107,114,0.35);
+      color: #6fd9c8;
+    }
+    .cv-alert-danger {
+      background: rgba(168,88,88,0.15);
+      border: 1px solid rgba(168,88,88,0.3);
+      color: var(--rose);
+    }
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 2rem;
+      padding: 1rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border-dark);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      width: 100%;
+      max-width: 780px;
+    }
+    .footer-note a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 767.98px) {
+      .content-wrapper {
+        padding: 1rem !important;
+      }
+      .form-card-body {
+        padding: 1.5rem;
+      }
+      .form-footer {
+        padding: 1rem 1.5rem;
+        flex-direction: column;
+      }
+      .btn-cancel, .btn-submit {
+        width: 100%;
+        justify-content: center;
+      }
+      .form-card-header {
+        padding: 1rem 1.5rem;
+      }
+    }
 </style>
 
 <body>
@@ -580,6 +684,7 @@ function previewAvatar(input) {
   }
 }
 </script>
+
 
 </body>
 </html>
